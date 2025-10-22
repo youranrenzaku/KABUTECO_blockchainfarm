@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KABUTECO BLOCKCHAIN FARM</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      padding-top: 70px; /* Adjusts spacing so navbar doesn’t overlap header */
+      font-family: "Poppins", sans-serif;
+      color: #103b1e;
+      background-color: #f7fff9;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #34a203);
+      color: #fff;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 600;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+    }
+
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    section:nth-child(even) {
+      background-color: #ecfdf5;
+    }
+
+    .stage-content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .stage-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stage-text {
+      flex: 1 1 500px;
+    }
+
+    .stage-text h2 {
+      color: #2d6a4f;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .stage-text p {
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .stage-img {
+      flex: 1 1 450px;
+    }
+
+    .stage-img img {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(64, 145, 108, 0.15);
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #34a203);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .nav-item .nav-link {
+      color: #ffffff !important;
+      transition: color 0.3s ease;
+    }
+
+    .nav-item .nav-link:hover {
+      color: #ffd60a !important; /* bright yellow hover */
+    }
+
+    .navbar {
+      background-color: #34a203 !important;
+    }
+
+    .navbar-brand {
+      color: #ffffff !important;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      color: #ffd60a !important; /* yellow hover effect */
+    }
+
+
+
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    /* Dropdown styling */
+    .dropdown-menu {
+      background-color: white !important;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+
+    /* Text styling inside dropdown */
+    .dropdown-item {
+      color: #34a203 !important;
+      font-weight: 500;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgba(52, 162, 3, 0.1);
+    }
+
+    .knowledge-card {
+      background-color: #ffffff;
+      border-left: 6px solid #34a203; /* signature KABUTECO green accent */
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .knowledge-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(52, 162, 3, 0.2);
+    }
+
+    .knowledge-card h4 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .knowledge-card p {
+      margin-bottom: 1rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .knowledge-card ul li {
+      margin-bottom: 0.6rem;
+      color: #2b2b2b;
+    }
+
+    
+    
+
+
+
+
+
+    
+
+    
+
+    
+  </style>
+
+
+
+
+
+</head>
+
+<body>
+  <!-- Hero Section -->
+  <header>
+    
+    <h2 style="font-weight: bold; color: #ffffff;">KABUTECO BLOCKCHAIN FARM</h2>
+    <br></br>
+    <h3 style="color: #ffffff;">Blockchain in Mushroom Cultivation</h4>
+    <p style="color: #ffffff;">
+      From spore to shelf — enhancing transparency, sustainability, and
+      accountability through blockchain.
+    </p>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#" style="color: #34a203;">KABUTECO</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <!-- Home with dropdown -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle fw-semibold"
+                href="index.html"
+                id="navbarHome"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                style="color: #34a203;"
+              >
+                Home
+              </a>
+              <ul class="dropdown-menu border border-light bg-transparent" aria-labelledby="navbarHome">
+                <li><a class="dropdown-item text-success fw-semibold" href="#framework">Framework</a></li>
+                <li><a class="dropdown-item text-success fw-semibold" href="#enterprise-model">Enterprise Model</a></li>
+                <li><a class="dropdown-item text-success fw-semibold" href="#activities">Activities</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+      
+
+  </header>
+
+  <!-- Stage Sections -->
+  <section id="framework">
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-img">
+          <img
+            src="images/img1.webp"
+            alt="Spawn Preparation"
+          />
+        </div>
+        <div class="stage-text">
+          <h2>KABUTECO Framework</h2>
+          <p>
+            The KABUTECO Framework serves as a student-friendly agribusiness model that integrates production, processing, and digital transformation. It embodies the Department of Agriculture’s Eight Paradigms of a New Philippine Agriculture by merging innovation, sustainability, and youth empowerment.
+          </p>
+          <p>
+            Envisioned as a blockchain-integrated mushroom enterprise, KabutECO promotes value-adding, farm clustering, financing access, extension involvement, and policy support—transforming youth farmers into catalysts of a modern, inclusive, and eco-resilient agribusiness sector.
+          </p>
+          <p>
+            As a student-led mushroom project, KabutECO combines farming, entrepreneurship, and digital innovation. Students cultivate mushrooms, create value-added products such as mushroom chips and powder, and apply QR code traceability to ensure transparency and product authenticity. Spent mushroom substrates are recycled as compost for school gardens, promoting zero waste and sustainable production. Through a roll-over training scheme, new students receive free start-up kits and mentorship from previous batches—creating a continuous cycle of learning, earning, and sharing.
+          </p>
+          <p>
+            Ultimately, the KABUTECO Framework nurtures entrepreneurial values, strengthens digital literacy, and promotes environmental stewardship.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enterprise-model">
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <h2 class="fw-bold text-success mb-3">Our Sustainable Mushroom Enterprise Model</h2>
+          <br>
+          <p>
+            The KABUTECO Framework serves as the guiding blueprint of our oyster mushroom enterprise — a holistic model that integrates
+            technology, agribusiness, education, and community empowerment. It embodies our goal of modernizing mushroom production while
+            fostering innovation, inclusivity, and sustainability among young agripreneurs and local farmers.
+          </p>
+          <br>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="knowledge" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">1. Knowledge-Driven Modernization</h4>
+            <p>
+              To achieve precision and efficiency in mushroom production, we adopt data-driven techniques that record and monitor
+              the growth performance of every mushroom batch. Through digital recordkeeping, we track substrate preparation dates,
+              incubation progress, yield per flush, temperature, and humidity conditions.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Improve production consistency, reduce human error, and optimize growth cycles.</li>
+              <li><strong>• Application:</strong> Each bag or batch is logged digitally using spreadsheets or mobile apps to monitor productivity.</li>
+              <li><strong>• Impact:</strong> Provides real-time data for decision-making and future forecasting while integrating agricultural technology into student learning.</li>
+            </ul>
+          </div>
+        </div>
+      </div>  
+    </div>
+
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="agri" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">2. Agri-Industrialization &amp; Value-Adding</h4>
+            <p>
+              This component emphasizes transforming raw oyster mushrooms into marketable products through innovation and
+              agribusiness principles. We develop value-added mushroom products such as chicharon, chips, pickles, and
+              mushroom powder.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Increase product diversity, extend shelf life, and enhance profitability.</li>
+              <li><strong>• Application:</strong> Record and analyze ingredient costs, production expenses, and pricing strategies to determine profit margins.</li>
+              <li><strong>• Impact:</strong> Encourages students to think as agripreneurs, fostering creativity and entrepreneurial skills within agricultural production systems.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="blockchain" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">3. Blockchain for Transparency</h4>
+            <p>
+              Transparency and traceability are key in ensuring consumer trust. Our enterprise integrates blockchain-inspired practices through the use of QR codes and a dedicated enterprise website. Each product package features a QR label that directs consumers to detailed information on its origin, production date, and producer.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Promote traceability and accountability in local agribusinesses.</li>
+              <li><strong>• Application:</strong> QR-linked webpages display the production process, team members, and sustainability initiatives.</li>
+              <li><strong>• Impact:</strong> Builds consumer confidence while showcasing the capability of youth-driven enterprises to adapt digital innovations for food traceability.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="unified" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">4. Unified Farm Clustering &amp; Cooperative Growth</h4>
+            <p>
+              To strengthen collaboration and expand opportunities, the enterprise applies a farm clustering approach by
+              forming groups of students and local farmers who share production inputs and knowledge. Each group receives
+              starter kits consisting of substrate materials, spawns, and basic tools for mushroom cultivation.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Foster teamwork, shared learning, and resource efficiency.</li>
+              <li><strong>• Application:</strong> At least 15 student beneficiaries are organized into production clusters, each managing small-scale units under faculty supervision.</li>
+              <li><strong>• Impact:</strong> Promotes cooperative growth, local food security, and the replication of small mushroom enterprises within the community.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="technology" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">5. Technology Infrastructure &amp; Model Farm Development</h4>
+            <p>
+              The project establishes a model mushroom farm equipped with a controlled environment for substrate preparation, incubation,
+              and fruiting. This farm also serves as a learning and demonstration site for students, researchers, and community trainees.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Serve as a practical and educational facility for hands-on training.</li>
+              <li><strong>• Application:</strong> The model farm integrates improved ventilation, temperature control, and eco-friendly design for energy efficiency.</li>
+              <li><strong>• Impact:</strong> Enhances practical training, supports technology transfer, and demonstrates the replicability of sustainable mushroom production systems.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="enterprise" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">6. Enterprise Financing &amp; Roll-Over Scheme</h4>
+            <p>
+              Financial sustainability is ensured through a roll-over enterprise model. After each production cycle, profits and spent substrates are reinvested to sustain the next batch. Spent mushroom substrates (SMS) are also repurposed as compost or soil enhancer, supporting circular economy principles.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Maintain enterprise continuity without requiring external funding.</li>
+              <li><strong>• Application:</strong> Earnings from product sales are allocated for new spawn, substrate materials, and equipment maintenance.</li>
+              <li><strong>• Impact:</strong> Teaches financial literacy, sustainability, and resource efficiency among student entrepreneurs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="community" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">7. Community Extension &amp; Policy Support</h4>
+            <p>
+              In alignment with the principles of Extension Education, the enterprise extends its benefits beyond the school by conducting training programs for students, local farmers, and interested residents.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Build local capacity and promote inclusive agricultural development.</li>
+              <li><strong>• Application:</strong> School-based training sessions are organized for 15 or more participants, focusing on mushroom production, processing, and enterprise development.</li>
+              <li><strong>• Impact:</strong> Strengthens the link between academic institutions and the community, supporting policy directions toward agri-based entrepreneurship and food resiliency.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="outcome" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">8. Outcome-Based Roadmap &amp; Sustainability Plan</h4>
+            <p>
+              The success of the KABUTECO Framework is guided by a comprehensive roadmap and monitoring system. This includes tracking student outputs, production efficiency, sales performance, and community outreach results.
+            </p>
+
+            <ul class="list-unstyled ps-3 mt-3">
+              <li><strong>• Purpose:</strong> Evaluate outcomes and ensure the long-term sustainability of the enterprise.</li>
+              <li><strong>• Application:</strong> A monitoring sheet documents growth cycles, sales, and training milestones, while periodic assessments inform continuous improvement.</li>
+              <li><strong>• Impact:</strong> Ensures that the mushroom enterprise remains educational, profitable, and socially responsive, aligning with the Sustainable Development Goals (SDGs) on innovation, responsible production, and partnerships.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="activities">
+
+
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <h2>KABUTECO Production Activities</h2>
+
+        </div>
+      </div>
+    </div>
+
+    <br>
+    
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="substrate" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">1. Substrate Collection and Preparation (7 Days)</h4>
+            <p>
+              We begin by gathering essential materials such as rice straw, sawdust, lime, and organic supplements. 
+              The rice straw and sawdust serve as the main growing medium, while lime helps adjust the pH for optimal mycelial growth. 
+              The substrates are soaked overnight, then drained and air-dried to achieve the right moisture level. 
+              Proper preparation ensures that the substrate is nutrient-rich and free from contaminants.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="fermentation" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">2. Fermentation / Partial Composting (21 Days)</h4>
+            <p>
+              The dried substrate undergoes partial fermentation to enhance its nutrient content and improve digestibility for the mushroom mycelium. 
+              During this stage, the pile is maintained at 60–70% moisture and turned every 3–4 days to allow uniform fermentation. 
+              This biological process helps break down cellulose, making the substrate more suitable for mushroom growth while preventing full composting, which could deplete essential nutrients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="bagging" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">3. Bagging and Pasteurization (8 Hours)</h4>
+            <p>
+              After fermentation, the substrate is packed into 1-kg polypropylene bags and tightly compressed to form uniform growing blocks. 
+              The bags are then pasteurized at 60°C for 6–8 hours using a drum steamer to eliminate harmful microorganisms while preserving beneficial nutrients. 
+              This process is crucial for ensuring a contamination-free growing medium.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="cooling" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">4. Cooling and Pre-Inoculation Preparation (1 Day)</h4>
+            <p>
+              Once pasteurization is complete, the bags are allowed to cool naturally to room temperature. 
+              This step prevents heat damage to the mushroom spawn during inoculation. 
+              Clean handling is maintained to minimize contamination risks before introducing the mycelium.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="inoculation" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">5. Inoculation (2 Days)</h4>
+            <p>
+              The cooled substrate bags are inoculated with Pleurotus mushroom spawn at a rate of 3–5% per bag. 
+              The spawn serves as the seed material for mushroom growth. 
+              After inoculation, the bags are sealed, labeled, and neatly arranged in the incubation room. 
+              Proper labeling helps monitor the date, batch number, and substrate formulation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="incubation" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">6. Incubation / Spawn Running (21 Days)</h4>
+            <p>
+              During incubation, the bags are stored in a dark, clean, and well-ventilated room maintained at 28–30°C temperature and 75–85% humidity. 
+              Over the next three weeks, the white mycelium gradually colonizes the substrate, converting it into a dense fungal network. 
+              Complete colonization indicates readiness for the fruiting stage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="fruiting" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">7. Fruiting Stage / Pinhead Formation</h4>
+            <p>
+              Fully colonized bags are transferred to the fruiting house, where conditions are adjusted to 85–90% humidity, with indirect sunlight and good air circulation. 
+              The bag mouths are opened to expose the substrate surface, encouraging pinhead formation — the first sign of mushroom growth. Within a few days, these pinheads develop into mature, harvestable oyster mushrooms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="harvesting" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">8. Harvesting (4 Flushes per Cycle)</h4>
+            <p>
+              Harvesting begins once the mushroom caps are fully expanded but before they release spores. Each bag typically produces four flushes at 15-day intervals, with the first flush yielding the highest weight. Proper harvesting techniques ensure the freshness and quality of the mushrooms while minimizing substrate damage for subsequent flushes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Post-Harvest Handling and Packaging -->
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="post-harvest" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">9. Post-Harvest Handling and Packaging</h4>
+            <p>
+              Freshly harvested mushrooms are cleaned, trimmed, and sorted according to size and quality. They are then packed in trays or sealed pouches to preserve freshness and extend shelf life. Cold storage or immediate delivery is practiced to maintain product quality from farm to market.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="value-adding" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">10. Value-Adding and Processing</h4>
+            <p>
+              Beyond fresh mushrooms, our enterprise produces a range of value-added products such as:
+            </p>
+            <ul class="list-unstyled ps-3 mt-3">
+              <li>• Mushroom chicharon and chips – healthy, crunchy snacks.</li>
+              <li>• Mushroom pickles – preserved mushrooms in spiced vinegar.</li>
+              <li>• Mushroom powder – a nutritious flavor enhancer for dishes.</li>
+            </ul>
+            <p>
+              Each product is QR-labeled for traceability, ensuring consumers can access detailed information about the production process and source, promoting transparency and trust.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Marketing and Product Distribution -->
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="marketing" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">11. Marketing and Product Distribution</h4>
+            <p>
+              Our products are marketed through various channels:
+            </p>
+            <ul class="list-unstyled ps-3 mt-3">
+              <li>• Local markets and canteens</li>
+              <li>• Farmers’ markets and agri fairs</li>
+              <li>• Online platforms such as Facebook Marketplace and Shopee</li>
+            </ul>
+            <p>
+              We emphasize eco-friendly and community-based branding, promoting local agripreneurship and sustainable consumption.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Roll-over Training & Community Extension -->
+    <div class="container">
+      <div class="stage-content">
+        <div class="stage-text">
+          <div id="training" class="mb-5 knowledge-card p-4 shadow-sm rounded-4">
+            <h4 class="fw-bold text-success mb-3">12. Roll-over Training & Community Extension</h4>
+            <p>
+              As part of our commitment to agricultural extension and community development, we conduct training sessions and demonstrations for students, farmers, and local residents. These include:
+            </p>
+            <ul class="list-unstyled ps-3 mt-3">
+              <li>• Mushroom production techniques</li>
+              <li>• Value-adding workshops</li>
+              <li>• Enterprise development and marketing strategies</li>
+            </ul>
+            <p>
+              Through these initiatives, we empower communities to generate additional income, reduce agricultural waste, and promote sustainable livelihoods.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+  </section>
+
+  
+
+  
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2025 Blockchain & Mushroom Sustainability Project</p>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    // Fade-in animation using IntersectionObserver
+    const stageSections = document.querySelectorAll(".stage-content");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+  
+    stageSections.forEach((section) => observer.observe(section));
+
+    window.history.scrollRestoration = "manual";
+  
+    // Force page to start at the top (header) on every load
+    window.addEventListener("load", () => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+    const homeLink = document.querySelector(".nav-item.dropdown > a");
+    const dropdownMenu = document.querySelector(".dropdown-menu");
+
+    
+
+    // Keep dropdown visible on hover
+    const dropdown = document.querySelector(".dropdown");
+    dropdown.addEventListener("mouseenter", () => {
+      dropdownMenu.style.display = "block";
+    });
+    dropdown.addEventListener("mouseleave", () => {
+      dropdownMenu.style.display = "none";
+    });
+  });
+
+
+  </script>
+</body>
+</html>
